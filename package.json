@@ -1,0 +1,17 @@
+{
+  "name": "karacihan-cami-kayit-sistemi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify + Supabase öğrenci kayıt formu ve admin paneli",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site ready'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.36.4"
+  }
+}

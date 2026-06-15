@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Paneli | Karacihan Kayıt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <main id="loginScreen" class="login-shell">
+    <section class="login-card">
+      <span class="badge">Admin Paneli</span>
+      <h1>Karacihan Kayıt Yönetimi</h1>
+      <p>Kayıt listesi, kontenjan ayarı, kayıt durdurma, düzenleme, silme ve Excel çıktısı.</p>
+      <form id="loginForm">
+        <label>
+          <span>Admin Şifresi</span>
+          <input name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Admin şifresini giriniz" required />
+        </label>
+        <button class="btn primary full" type="submit">Panele Giriş Yap</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="adminPanel" class="admin-shell hidden">
+    <header class="admin-header">
+      <div>
+        <span class="badge">Yönetim Paneli</span>
+        <h1>Kayıtlar</h1>
+        <p>Mobil uyumlu kayıt kontrol paneli.</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn ghost" type="button">Yenile</button>
+        <button id="logoutBtn" class="btn danger-soft" type="button">Çıkış</button>
+      </div>
+    </header>
+
+    <section class="admin-grid stats-grid">
+      <article class="stat-card">
+        <span>Toplam Kayıt</span>
+        <strong id="statTotal">0</strong>
+      </article>
+      <article class="stat-card girl">
+        <span>Kız Öğrenci</span>
+        <strong id="statGirls">0</strong>
+      </article>
+      <article class="stat-card boy">
+        <span>Erkek Öğrenci</span>
+        <strong id="statBoys">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Kalan Kontenjan</span>
+        <strong id="statRemaining">0</strong>
+      </article>
+    </section>
+
+    <section class="panel-card settings-card">
+      <div class="section-title">
+        <h2>Kontenjan ve Kayıt Durumu</h2>
+        <p>Kayıtları tamamen durdurabilir veya tekrar açabilirsiniz.</p>
+      </div>
+      <div class="settings-row">
+        <label class="capacity-input">
+          <span>Maksimum Kontenjan</span>
+          <input id="capacityInput" type="number" min="0" step="1" value="250" />
+        </label>
+        <button id="saveCapacityBtn" class="btn primary" type="button">Kontenjanı Kaydet</button>
+        <button id="toggleRegistrationBtn" class="btn warning" type="button">Kayıtları Durdur</button>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-title row-title">
+        <div>
+          <h2>Yaş Gruplarına Göre Dağılım</h2>
+          <p>7-14 yaş arası kız/erkek istatistikleri.</p>
+        </div>
+      </div>
+      <div class="table-wrap small-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Yaş</th>
+              <th>Kız</th>
+              <th>Erkek</th>
+              <th>Toplam</th>
+            </tr>
+          </thead>
+          <tbody id="ageStatsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-title row-title">
+        <div>
+          <h2>Kayıt Listesi</h2>
+          <p>Kız öğrenciler pembe, erkek öğrenciler mavi satır olarak görünür.</p>
+        </div>
+        <div class="list-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="Ad, soyad, TC veya GSM ara" />
+          <button id="downloadExcelBtn" class="btn success" type="button">Excel’e İndir</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>S.NO</th>
+              <th>Adı</th>
+              <th>Soyadı</th>
+              <th>TC No</th>
+              <th>Doğum Tarihi</th>
+              <th>Cinsiyet</th>
+              <th>Yaşı</th>
+              <th>Adres</th>
+              <th>Veli Adı</th>
+              <th>Veli Soyadı</th>
+              <th>Veli Adresi</th>
+              <th>GSM</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card edit-modal">
+      <div class="modal-header">
+        <div>
+          <h2>Kayıt Düzenle</h2>
+          <p>Yaş kriteri güncellemede de tekrar kontrol edilir.</p>
+        </div>
+        <button id="closeEditModal" class="icon-btn" type="button">×</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" name="id" />
+        <div class="grid two">
+          <label><span>Öğrenci Adı</span><input name="student_name" type="text" required /></label>
+          <label><span>Öğrenci Soyadı</span><input name="student_surname" type="text" required /></label>
+        </div>
+        <div class="grid three">
+          <label><span>TC No</span><input name="tc_no" type="text" maxlength="11" required /></label>
+          <label><span>Doğum Tarihi</span><input name="birth_date" type="date" required /></label>
+          <label><span>Cinsiyet</span><select name="gender" required><option value="Kız">Kız</option><option value="Erkek">Erkek</option></select></label>
+        </div>
+        <label><span>Öğrenci Adresi</span><textarea name="student_address" rows="2" required></textarea></label>
+        <div class="grid two">
+          <label><span>Veli Adı</span><input name="parent_name" type="text" required /></label>
+          <label><span>Veli Soyadı</span><input name="parent_surname" type="text" required /></label>
+        </div>
+        <label><span>Veli Adresi</span><textarea name="parent_address" rows="2" required></textarea></label>
+        <label><span>GSM Numarası</span><input name="parent_gsm" type="text" maxlength="11" required /></label>
+        <div class="modal-actions">
+          <button class="btn ghost" id="cancelEditBtn" type="button">Vazgeç</button>
+          <button class="btn primary" type="submit">Kaydı Güncelle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karacihan Cami Kuran Kursu Kayıt Formu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="capacityModal" class="modal-backdrop show" role="dialog" aria-modal="true">
+    <div class="modal-card welcome-modal">
+      <div class="modal-icon">📌</div>
+      <h2 id="capacityTitle">Kayıt Bilgilendirmesi</h2>
+      <p id="capacityMessage">Kayıtlarımız 250 kişi ile sınırlıdır. Şu an kontenjanımız müsaittir.</p>
+      <div class="capacity-bar">
+        <span id="capacityFill"></span>
+      </div>
+      <p class="muted" id="capacitySubText">Kontenjan bilgisi yükleniyor...</p>
+      <button class="btn primary full" id="closeCapacityModal" type="button">Tamam, Forma Geç</button>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <span class="badge">Öğrenci Kayıt</span>
+        <h1>KARACİHAN CAMİ KURAN KURSU KAYIT FORMU</h1>
+        <p>Kayıtlarımız 7-14 yaş arası öğrenciler içindir. Doğum tarihi sistem tarafından kontrol edilir.</p>
+      </div>
+      <div class="hero-stat">
+        <span>Kalan Kontenjan</span>
+        <strong id="remainingCapacity">-</strong>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <form id="studentForm" novalidate>
+        <div class="section-title">
+          <h2>Öğrenci Bilgileri</h2>
+          <p>Excel formundaki alanlara göre hazırlanmıştır.</p>
+        </div>
+
+        <div class="grid two">
+          <label>
+            <span>Öğrenci Adı</span>
+            <input name="student_name" type="text" placeholder="Öğrenci adı" required />
+          </label>
+          <label>
+            <span>Öğrenci Soyadı</span>
+            <input name="student_surname" type="text" placeholder="Öğrenci soyadı" required />
+          </label>
+        </div>
+
+        <div class="grid three">
+          <label>
+            <span>T.C. No</span>
+            <input name="tc_no" type="text" inputmode="numeric" maxlength="11" placeholder="11 haneli T.C. No" required />
+          </label>
+          <label>
+            <span>Cinsiyet</span>
+            <select name="gender" required>
+              <option value="">Seçiniz</option>
+              <option value="Kız">Kız</option>
+              <option value="Erkek">Erkek</option>
+            </select>
+          </label>
+          <label>
+            <span>Hesaplanan Yaş</span>
+            <input id="agePreview" type="text" value="Doğum tarihi seçiniz" readonly />
+          </label>
+        </div>
+
+        <div class="grid three birth-grid">
+          <label>
+            <span>Doğum Günü</span>
+            <select name="birth_day" id="birthDay" required></select>
+          </label>
+          <label>
+            <span>Doğum Ayı</span>
+            <select name="birth_month" id="birthMonth" required></select>
+          </label>
+          <label>
+            <span>Doğum Yılı</span>
+            <select name="birth_year" id="birthYear" required></select>
+          </label>
+        </div>
+
+        <div class="address-block">
+          <div class="address-fixed-grid">
+            <div class="locked-field"><span>İl</span><strong>Konya</strong></div>
+            <div class="locked-field"><span>İlçe</span><strong>Meram</strong></div>
+            <div class="locked-field"><span>Mahalle</span><strong>Havzan Mahallesi</strong></div>
+          </div>
+          <div class="grid two">
+            <label>
+              <span>Öğrenci Sokak / Cadde</span>
+              <select name="student_street" id="studentStreet" required>
+                <option value="">Sokak / cadde seçiniz</option>
+              </select>
+            </label>
+            <label>
+              <span>Kapı No / Daire / Açık Tarif</span>
+              <textarea name="student_address_detail" rows="2" placeholder="Örn: No: 12 Daire: 3" required></textarea>
+            </label>
+          </div>
+          <input type="hidden" name="student_address" id="studentAddress" />
+        </div>
+
+        <div class="section-title with-space">
+          <h2>Veli Bilgileri</h2>
+          <p>Veli adı, adresi ve GSM bilgisi zorunludur.</p>
+        </div>
+
+        <div class="grid two">
+          <label>
+            <span>Veli Adı</span>
+            <input name="parent_name" type="text" placeholder="Veli adı" required />
+          </label>
+          <label>
+            <span>Veli Soyadı</span>
+            <input name="parent_surname" type="text" placeholder="Veli soyadı" required />
+          </label>
+        </div>
+
+        <div class="address-block">
+          <div class="address-fixed-grid">
+            <div class="locked-field"><span>İl</span><strong>Konya</strong></div>
+            <div class="locked-field"><span>İlçe</span><strong>Meram</strong></div>
+            <div class="locked-field"><span>Mahalle</span><strong>Havzan Mahallesi</strong></div>
+          </div>
+          <div class="grid two">
+            <label>
+              <span>Veli Sokak / Cadde</span>
+              <select name="parent_street" id="parentStreet" required>
+                <option value="">Sokak / cadde seçiniz</option>
+              </select>
+            </label>
+            <label>
+              <span>Kapı No / Daire / Açık Tarif</span>
+              <textarea name="parent_address_detail" rows="2" placeholder="Örn: No: 12 Daire: 3" required></textarea>
+            </label>
+          </div>
+          <input type="hidden" name="parent_address" id="parentAddress" />
+        </div>
+
+        <label>
+          <span>GSM Numarası</span>
+          <input name="parent_gsm" type="text" inputmode="tel" maxlength="11" placeholder="05XXXXXXXXX" required />
+        </label>
+
+        <div class="form-actions">
+          <button id="submitButton" class="btn primary" type="submit">Kaydı Tamamla</button>
+          <p class="muted">Kayıt gönderilmeden önce yaş ve kontenjan kontrolü yapılır.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
